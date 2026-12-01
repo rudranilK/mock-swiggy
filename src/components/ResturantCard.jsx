@@ -1,4 +1,4 @@
-import { CDN_URL } from "../constants";
+import getImageUrl from "../utils/getImageUrl";
 
 //* Body Components - Resturantcard
 const ResturantCard = (props) => {
@@ -14,8 +14,8 @@ const ResturantCard = (props) => {
 
   const { deliveryTime: eta } = sla;
 
-  const isHttpsIcon = /^https?:\/\//i.test(icon);
-  const resturantIcon = isHttpsIcon ? icon : `${CDN_URL}${icon}`;
+  const resturantIcon = getImageUrl(icon);
+  console.log(`data :`, JSON.stringify(props.data, null, 2));
   return (
     <div className="m-2 p-2 w-[250px] rounded-xl bg-gray-100 hover:bg-gray-400 ">
       <img className="rounded-lg" alt="res-logo" src={resturantIcon}></img>
@@ -34,3 +34,29 @@ const styleCard = {
 };
 
 export default ResturantCard;
+
+//* Higher Order Component
+
+export const withPromotedLabel = (ResturantCard) => {
+  //* return a component/function that returns jsx
+  return (props) => {
+    return (
+      <div>
+        <label className="absolute bg-black text-white m-2 p-2 rounded-lg">
+          Promoted
+        </label>
+        {
+          //* returns the same Component it takes as an input, with some enhancements i.e. promoted label
+          //* Have to pass the props down the chain to the actual component as well
+        }
+        {
+          //* When we pass data={props}, react automatically wraps it in another data object
+          //* so inside ResturantCard, we get it under props.data.data
+          //* Hence, have to remove 1 level of nesting here with
+          //* `<ResturantCard data={props.data} />` OR, `<ResturantCard {...props} />`
+        }
+        <ResturantCard {...props} />
+      </div>
+    );
+  };
+};

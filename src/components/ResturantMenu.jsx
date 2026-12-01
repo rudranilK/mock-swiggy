@@ -4,6 +4,7 @@ import Shimmer from "./Shimmer";
 import { useParams } from "react-router";
 import { Link } from "react-router";
 import useResturantMenu from "../utils/useResturantMenu";
+import ResturantCategory from "./ResturantCategory";
 
 //* 1. Displays empty menu (Shimmer UI) when data is empty
 //* 2. calls fetchResturantMenu func to populate the state variable after 1st render
@@ -19,7 +20,7 @@ const ResturantMenu = () => {
 
   if (!resturantInfo) return <Shimmer />;
 
-  const { resturantDetails, menuItems } = resturantInfo;
+  const { resturantDetails, menuCategories: categories } = resturantInfo;
 
   //* Get just resturant details
   const {
@@ -29,23 +30,17 @@ const ResturantMenu = () => {
   } = resturantDetails;
 
   return (
-    <div className="menu">
-      <h1> {resturantName} </h1>
-      <p>
+    <div className="text-center">
+      <h1 className="font-bold my-6 text-2xl"> {resturantName} </h1>
+      <p className="font-bold text-lg">
         {cuisines.join(", ")} - {costForTwoMessage}
       </p>
-      <h2> Menu </h2>
-      <ul>
-        {/* //* display resturant menu*/}
-        {menuItems.map((item) => {
-          const { id, name, category, price } = item.card.info;
-          return (
-            <li className="menu-item" key={id}>
-              {name} - INR {parseFloat(price / 100)} - {category}
-            </li>
-          );
-        })}
-      </ul>
+      {
+        //* Categories accordions
+      }
+      {categories.map((c) => (
+        <ResturantCategory key={c.card.card.categoryId} data={c.card.card} />
+      ))}
     </div>
   );
 };

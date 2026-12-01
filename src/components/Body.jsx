@@ -1,4 +1,4 @@
-import ResturantCard from "./ResturantCard";
+import ResturantCard, { withPromotedLabel } from "./ResturantCard";
 import Shimmer from "./Shimmer";
 import { fetchTopResturants, fetchAllResturants } from "../service";
 import { useState, useEffect } from "react";
@@ -51,6 +51,9 @@ const Body = () => {
   if (resturants.length < 1) {
     return <Shimmer />;
   }
+
+  //* Higher order componment
+  const ResturantCardPromoted = withPromotedLabel(ResturantCard);
 
   return (
     <div className="body">
@@ -113,9 +116,14 @@ const Body = () => {
       <div className="flex flex-wrap">
         {filteredResturants.map((el) => {
           const { info: resturant } = el;
+
           return (
             <Link to={`resturant/${resturant?.id}`} key={resturant?.id ?? 0}>
-              <ResturantCard data={resturant} />
+              {resturant.isPromoted ? (
+                <ResturantCardPromoted data={resturant} />
+              ) : (
+                <ResturantCard data={resturant} />
+              )}
             </Link>
           );
         })}

@@ -15,9 +15,18 @@ export const fetchAllResturants = async () => {
     }
 
     const { data } = await response.json();
-    const list =
+    let list =
       data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
         ?.restaurants;
+
+    if (list?.length > 0) {
+      list = list.map((el) => {
+        const { info } = el;
+        //* generating isPromoted value as api doesnt return it
+        info.isPromoted = Boolean(Math.floor(Math.random() * 2));
+        return el;
+      });
+    }
 
     return list?.length ? list : [];
   } catch (err) {
@@ -75,17 +84,19 @@ export const fetchResturantMenu = async (resturantId) => {
   //   const { data } = await res.json();
   const { data } = await resturantMenu(resturantId);
 
-  const menuObj = data?.cards[
+  const menuCategories = data?.cards[
     data?.cards?.length - 1
-  ]?.groupedCard?.cardGroupMap?.["REGULAR"]?.cards.find((el) =>
+  ]?.groupedCard?.cardGroupMap?.["REGULAR"]?.cards.filter((el) =>
     el?.card?.card?.["@type"]?.toLowerCase().includes("itemcategory"),
   );
 
-  const menuItems = menuObj?.card?.card?.itemCards;
+  //* multiple itemCategory sections exists, we were just grabbing the 1st category, and getting items from it
+  //* Now, we build all the sections
+  //   const menuItems = menuCategories?.[0]?.card?.card?.itemCards;
 
   return {
     resturantDetails: data?.cards[2]?.card?.card?.info || {},
-    menuItems,
+    menuCategories,
   };
 };
 

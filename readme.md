@@ -270,3 +270,26 @@ and that class is added to the build.css ( internal file ) E.G. by tailwind libr
   ```html
   <div class="bg-white dark:bg-black"></div>
   ```
+
+## Episode 11
+
+- Higher Order Component
+  - Takes a component as input, enhances it and return it.
+  - `withPromotedLabel` takes a `ResturantCard` as input and returns an enhanced version with Promoted label
+  - Inside `Body` component, we called `withPromotedLabel(ResturantCard)` to get a `ResturantCardPromoted` component
+  - Then while generating the Resturant list page,if resturant has a isPromoted field, based on that return the component
+  - Usage ( Inside withPromotedLabel, while passing props )
+    - When we pass data={props}, react automatically wraps it in another nested data object
+    - so inside ResturantCard, we get it under props.data.data
+    - Hence, have to remove 1 level of nesting here with `<ResturantCard data={props.data} />`
+    - OR, use `<ResturantCard {...props} />` like this.
+- Feature: `ResturantMenu` - add multiple sections according to the Menu data
+  - `ResturantCategory` component
+  - `className="w-6/12"` gives you half the width of the page. Tailwind divides the page in 12 sections.
+  - `mx-auto` gives automatic margin to sides i.e. Margin on X axis
+
+- Collapsible Category Section
+  - `Data` Layer ( React state, props, local variables ) | `UI` Layer ( Static Data, Presentation )
+  - Data layer has the state variables, If we want to make the category collapsible, when we click on the Category Header - we have to use state variables, which will hold the states of the child `Accordian body` Items.
+  - this state variable will decide whether the item list will be shown or not
+  - Very simple toggle with state variable -> `showItems` state variable in `ResturantCategory` component
