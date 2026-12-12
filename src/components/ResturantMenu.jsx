@@ -4,7 +4,10 @@ import Shimmer from "./Shimmer";
 import { useParams } from "react-router";
 import { Link } from "react-router";
 import useResturantMenu from "../utils/useResturantMenu";
-import ResturantCategory from "./ResturantCategory";
+import ResturantCategory, {
+  isNestedCategory,
+  withNestedItemCategory,
+} from "./ResturantCategory";
 
 //* 1. Displays empty menu (Shimmer UI) when data is empty
 //* 2. calls fetchResturantMenu func to populate the state variable after 1st render
@@ -29,6 +32,11 @@ const ResturantMenu = () => {
     costForTwoMessage,
   } = resturantDetails;
 
+  console.log(categories);
+
+  //* Higher order componment
+  const NestedResturantCategory = withNestedItemCategory(ResturantCategory);
+
   return (
     <div className="text-center">
       <h1 className="font-bold my-6 text-2xl"> {resturantName} </h1>
@@ -38,9 +46,17 @@ const ResturantMenu = () => {
       {
         //* Categories accordions
       }
-      {categories.map((c) => (
-        <ResturantCategory key={c.card.card.categoryId} data={c.card.card} />
-      ))}
+      {categories.map((c) =>
+        //* Decides which ResturantCategory to display
+        isNestedCategory(c.card.card) ? (
+          <NestedResturantCategory
+            key={c.card.card.categoryId}
+            data={c.card.card}
+          />
+        ) : (
+          <ResturantCategory key={c.card.card.categoryId} data={c.card.card} />
+        ),
+      )}
     </div>
   );
 };

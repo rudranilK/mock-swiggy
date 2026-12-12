@@ -283,6 +283,7 @@ and that class is added to the build.css ( internal file ) E.G. by tailwind libr
     - so inside ResturantCard, we get it under props.data.data
     - Hence, have to remove 1 level of nesting here with `<ResturantCard data={props.data} />`
     - OR, use `<ResturantCard {...props} />` like this.
+
 - Feature: `ResturantMenu` - add multiple sections according to the Menu data
   - `ResturantCategory` component
   - `className="w-6/12"` gives you half the width of the page. Tailwind divides the page in 12 sections.
@@ -293,3 +294,12 @@ and that class is added to the build.css ( internal file ) E.G. by tailwind libr
   - Data layer has the state variables, If we want to make the category collapsible, when we click on the Category Header - we have to use state variables, which will hold the states of the child `Accordian body` Items.
   - this state variable will decide whether the item list will be shown or not
   - Very simple toggle with state variable -> `showItems` state variable in `ResturantCategory` component
+  - If the state=true, set it to false on next click. If var =false, make the items = null. So nothing is displayed.
+
+- Higher Order Component Usage : `NestedResturantCategory` with function `withNestedItemCategory()`
+  - For certain data, it has a Category header, inside it has nested categories which turn into `ResturantCategory` component data structure
+
+- React Dev Tool Extension
+  - In inspect > Components | Profiler | Suspense
+  - Coponents : Treat this as virtual DOM ( Left Side ) | Right side ( data that is rendered )
+  - Profiler : Flamegraph - Records the journey and gives you metrics
