@@ -2,12 +2,23 @@ import { useState } from "react";
 import ItemList from "./ItemList";
 
 //* Returns the resturantCategory Component - ItemCategory & NestedItemCategory
-const ResturantCategory = ({ data, isNestedItem = false }) => {
-  const [showItems, setShowItems] = useState(false);
+const ResturantCategory = ({
+  data,
+  showItems,
+  updateYourIndex,
+  isNestedItem = false,
+}) => {
   const { title, itemCards: items } = data;
 
+  //* Determine if it is expanded or not, from showItems config
+  let isExpanded = showItems;
+
   const handleClick = () => {
-    setShowItems(!showItems);
+    //* If expanded, collapse. If collapsed, expand
+    isExpanded = !isExpanded;
+
+    //* Update the parent component's showIndex state Variable
+    updateYourIndex(isExpanded);
   };
 
   return (
@@ -50,7 +61,13 @@ export const withNestedItemCategory = (ResturantCategory) => {
         </div>
 
         {categories.map((c) => (
-          <ResturantCategory key={c.categoryId} data={c} isNestedItem={true} />
+          <ResturantCategory
+            key={c.categoryId}
+            data={c}
+            showItems={props.showItems}
+            updateYourIndex={props.updateYourIndex}
+            isNestedItem={true}
+          />
         ))}
       </div>
     );

@@ -303,3 +303,22 @@ and that class is added to the build.css ( internal file ) E.G. by tailwind libr
   - In inspect > Components | Profiler | Suspense
   - Coponents : Treat this as virtual DOM ( Left Side ) | Right side ( data that is rendered )
   - Profiler : Flamegraph - Records the journey and gives you metrics
+
+- Collapsible Category Section | Enhancement
+  - If you expand 1 accordion, all other accordions should collapse.
+  - How we built the accordian, there, we would make the entire items array for the category = null.
+  - This has to be controlled from `ResturantMenu` component.
+  - Basically, all the categories will remain, but other than the current expanded one, all the other one's items will be empty.
+  - It is difficult to do it from within `ResturantCategory`, so we will move them showItems state variable to the parent i.e. `ResturantMenu` component.
+  - Hence comes `Lifting The State Up`. I.E. whenever a state needs to be shared with siblings, we lift the state up to the closest common ancestor to make it a sole source of truth.
+
+  - Simply put, The state will literally go from the children `ResturantCategory` to `ResturantMenu`.
+  - So, `ResturantMenu` will now hold a state variable, which tracks which category to expand. It will have state variable that will hold an index. It will pass a variable to the `ResturantCategory` to show it's items, instead of the `ResturantCategory` deciding for itself. This is a `controlled` component now, earlier this was an uncontrolled component.
+  - Initially the showIndex state variable in `ResturantMenu` will be the 1st category.
+  - The setShowIndex function ( function returned by the useState hook ) will be send to the `ResturantCategory` as a callback funtion.
+  - The onClink handler will still remian with `ResturantCategory`. Just on clicking on this, instead of setting it's own state variable, it will call the callback function sent to it, which will call the parent `ResturantMenu`'s setShowIndex function.
+  - As a result, the `ResturantMenu` will again render it's child, the current showIndex will be set to the category that is clicked, as it's id is set by the child component on the click event of the header of that category component.
+  - Hence only that category will be getting showItems = true, all others will get it as false. Which means only for that category, menu items will be displayed.
+
+- Props Drilling
+  - Passing props to appropiate child component by passing it down the chain, N layers passing to reach the destined child component which will use it.

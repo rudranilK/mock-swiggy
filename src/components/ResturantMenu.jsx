@@ -18,6 +18,9 @@ import ResturantCategory, {
 const ResturantMenu = () => {
   const { resId } = useParams();
 
+  //* To track which Resturant category to expand
+  const [showIndex, setShowIndex] = useState(0);
+
   //* using our custom hook
   const resturantInfo = useResturantMenu(resId);
 
@@ -46,17 +49,37 @@ const ResturantMenu = () => {
       {
         //* Categories accordions
       }
-      {categories.map((c) =>
+      {categories.map((c, idx) => {
+        //* Same args to be passsed to both the components
+        const args = {
+          key: c.card.card.categoryId,
+          data: c.card.card,
+          showItems: idx === showIndex ? true : false,
+          updateYourIndex: (expand) => {
+            //* If the child wants to close the expansion, it will pass false to it.
+            expand ? setShowIndex(idx) : setShowIndex(-1);
+          },
+        };
+
         //* Decides which ResturantCategory to display
-        isNestedCategory(c.card.card) ? (
+        return isNestedCategory(c.card.card) ? (
           <NestedResturantCategory
-            key={c.card.card.categoryId}
-            data={c.card.card}
+            //* Used args instead of passing 1 by 1
+            // key={c.card.card.categoryId}
+            // data={c.card.card}
+            // showItems={idx === showIndex ? true : false}
+            {...args}
           />
         ) : (
-          <ResturantCategory key={c.card.card.categoryId} data={c.card.card} />
-        ),
-      )}
+          <ResturantCategory
+            //* Used args instead of passing 1 by 1
+            // key={c.card.card.categoryId}
+            // data={c.card.card}
+            // showItems={idx === showIndex ? true : false}
+            {...args}
+          />
+        );
+      })}
     </div>
   );
 };
