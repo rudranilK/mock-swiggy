@@ -231,3 +231,42 @@ npx parcel build src/index.html
 - a seperate `Grocery*.js` file is generated inside Dist, along with it's source map file
 - the `Suspense` component is needed as while this js loading is on flight, react has to render something ( very minute duration in ms )
 - without this `Suspense` Component, React might throw error while rendering.
+
+## Episode 10
+
+Configs:
+
+- Install tailwind css with parcel
+  - https://tailwindcss.com/docs/installation/framework-guides/parcel
+- The configs are different in practice than the video, [ Starting with Tailwind CSS v4.0, a tailwind.config.js or .ts file is no longer needed ]
+- Tailwind extension : `Tailwind CSS IntelliSense`.
+
+Usage:
+
+- Removed all css classes and added tailwind provided classes, E.G. `m-3` `p-3` `flex` etc.
+- Add css class for hover action. `ResturantCard` component -> `className="hover:bg-gray-400"` adds this background color on hover action
+- when you add new classes, the file is built by the bundler ( parcel | vite | webpack )
+
+```html
+<button className="flex px-4"></button>
+```
+
+and that class is added to the build.css ( internal file ) E.G. by tailwind library
+
+```css
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+```
+
+- `className=" bg-gray-200 sm:bg-yellow-100 lg:bg-green-100"` in `Header` gives you responsive design
+- when device is samll, bg is grey, device size > sm gives you yellow, device size > lg gives you green header backgrounds
+- `sm`, `md`, `lg`, `xl` device classes available for Screen size.
+- dark mode
+  - docs : https://tailwindcss.com/docs/dark-mode
+  - easy usage : dark:[style you want] E.G.
+
+  ```html
+  <div class="bg-white dark:bg-black"></div>
+  ```

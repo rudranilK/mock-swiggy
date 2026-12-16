@@ -12,7 +12,7 @@ import useOnlineStatus from "../utils/useOnlineStatus";
 //* 3. Displays N * ResturantCard components with actual API data
 
 const Body = () => {
-  //* STEP 1.0: register the useState hook & state variable for resturant data - csource of truth
+  //* STEP 1.0: register the useState hook & state variable for resturant data - source of truth
   const [resturants, setResturant] = useState([]);
   //* STEP 1.1: register the useState hook & state variable for filtered resturant data - this is displayed
   const [filteredResturants, setFilteredResturant] = useState([]);
@@ -54,14 +54,14 @@ const Body = () => {
 
   return (
     <div className="body">
-      <div className="filter">
+      <div className="filter flex">
         {
           //* Search Box Section
         }
-        <div className="search">
+        <div className="search m-4 p-4">
           <input
             type="text"
-            className="search-box"
+            className="border border-solid border-black"
             value={searchText} // The state variable's value will show up in the Search box
             onChange={(event) => {
               setSearchText(event.target.value);
@@ -72,6 +72,7 @@ const Body = () => {
             }}
           ></input>
           <button
+            className="px-4 py-2 bg-green-100 m-4 rounded-xl"
             onClick={() => {
               // Filtering the resturants based on the search text
               const filteredRes = resturants.filter((res) =>
@@ -89,26 +90,27 @@ const Body = () => {
         {
           //* Top rated resturants Filter Section
         }
+        <div className="search m-3 p-3 flex items-center">
+          <button
+            className="px-4 py-2 rounded-xl bg-gray-200"
+            onClick={() => {
+              const updatedList = fetchTopResturants(resturants); //* sending all res data instead of a 2nd API call
 
-        <button
-          className="filter-btn"
-          onClick={() => {
-            const updatedList = fetchTopResturants(resturants); //* sending all res data instead of a 2nd API call
-
-            //*  Re-Render the list of resturants ( source of truth )
-            setResturant(updatedList);
-            console.log(`Resturant List : `, updatedList);
-          }}
-        >
-          Top Rated Resturants
-        </button>
+              //*  Re-Render the list of resturants ( Since filtered resturants are being rendered, we update that )
+              setFilteredResturant(updatedList);
+              console.log(`Resturant List : `, updatedList);
+            }}
+          >
+            Top Rated Resturants
+          </button>
+        </div>
       </div>
 
       {
         //* Resturant List/Card Section
       }
 
-      <div className="res-card-container">
+      <div className="flex flex-wrap">
         {filteredResturants.map((el) => {
           const { info: resturant } = el;
           return (
